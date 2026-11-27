@@ -18,10 +18,8 @@ On macOS arm64, the `build/safetensors-policy/` C++ build and all eight CTest ca
 
 전용 Python 3.12.14 환경에 `runtime/requirements.txt`를 설치했으며 `pip check`가 성공했다. 주요 버전은 PyTorch 2.13.0, Diffusers 0.35.2, Transformers 4.48.3, Hugging Face Hub 0.36.0, NumPy 2.5.2, SciPy 1.18.1이다. 기존 iiLocalDiffusion 환경은 변경하지 않았다.
 
-| 모델 | 공급자 리비전 | 검증 |
-| --- | --- | --- |
-| `cvssp/audioldm2` | `c8e7e189d324425c05c4c2f81214041ef4107983` | 실제 로딩, 같은 런타임에서 3회 생성, 시드 재현성, 프롬프트에 따른 PCM 차이, 설치된 CLI의 스테레오 출력 |
-| `cvssp/audioldm-s-full-v2` | `feeb3d14203495a4b6ac0893cbdedb2159b4819c` | 설치된 CLI로 실제 로딩·생성·16kHz WAV 저장 |
+- 모델: `cvssp/audioldm2`; 공급자 리비전: `c8e7e189d324425c05c4c2f81214041ef4107983`; 검증: 실제 로딩, 같은 런타임에서 3회 생성, 시드 재현성, 프롬프트에 따른 PCM 차이, 설치된 CLI의 스테레오 출력
+- 모델: `cvssp/audioldm-s-full-v2`; 공급자 리비전: `feeb3d14203495a4b6ac0893cbdedb2159b4819c`; 검증: 설치된 CLI로 실제 로딩·생성·16kHz WAV 저장
 
 각 모델 디렉터리의 다운로드 메타데이터는 모델별로 동일한 리비전이었다. AudioLDM2는 26개 파일, AudioLDM 소형 모델은 15개 파일이다. 가중치는 `resources/models/`, 보존된 생성 결과는 `resources/.recovery/audio-output-20261030/` 아래에 있으며 Git 저장소와 SDK 설치 패키지에 포함하지 않는다.
 
@@ -29,13 +27,11 @@ AudioLDM2 수락 테스트는 CPU, 20단계, 3초, 44.1kHz 모노, 시드 42로 
 
 ## 결과 파일
 
-| 파일 | 형식 | SHA-256 |
-| --- | --- | --- |
-| `resources/.recovery/audio-output-20261030/real-audioldm2/rain.wav` | 3초, 44.1kHz, 모노, PCM16 | `6ce78584eee4ae193b3dc368ed79e017e32a541a127299366de14a882dd69989` |
-| `resources/.recovery/audio-output-20261030/real-audioldm2/bells.wav` | 3초, 44.1kHz, 모노, PCM16 | `68da91bc8158781ef73381d86c959b9edc7aad4e9753d5f7e7d0b5752076d3c6` |
-| `resources/.recovery/audio-output-20261030/real-audioldm2/installed-stereo.wav` | 2초, 48kHz, 2채널, PCM16 | `5e316f55988b1c98c21f37dc94411a82f32404cd803eb353262e5cade760014f` |
-| `resources/.recovery/audio-output-20261030/real-audioldm/installed.wav` | 1초, 16kHz, 모노, PCM16 | `2788d6fa6782015172a190f75941ebabda77c80d4351fea75c67821cdea566df` |
-| `resources/.recovery/audio-output-20261030/real-audioldm2/final.wav` | 최종 설치본, 1초, 16kHz, 모노, PCM16 | `26c2c27b0b99e7cca61320e9813e1e0609238fa05a6d9d50aef89e847b1d324f` |
+- 파일: `resources/.recovery/audio-output-20261030/real-audioldm2/rain.wav`; 형식: 3초, 44.1kHz, 모노, PCM16; SHA-256: `6ce78584eee4ae193b3dc368ed79e017e32a541a127299366de14a882dd69989`
+- 파일: `resources/.recovery/audio-output-20261030/real-audioldm2/bells.wav`; 형식: 3초, 44.1kHz, 모노, PCM16; SHA-256: `68da91bc8158781ef73381d86c959b9edc7aad4e9753d5f7e7d0b5752076d3c6`
+- 파일: `resources/.recovery/audio-output-20261030/real-audioldm2/installed-stereo.wav`; 형식: 2초, 48kHz, 2채널, PCM16; SHA-256: `5e316f55988b1c98c21f37dc94411a82f32404cd803eb353262e5cade760014f`
+- 파일: `resources/.recovery/audio-output-20261030/real-audioldm/installed.wav`; 형식: 1초, 16kHz, 모노, PCM16; SHA-256: `2788d6fa6782015172a190f75941ebabda77c80d4351fea75c67821cdea566df`
+- 파일: `resources/.recovery/audio-output-20261030/real-audioldm2/final.wav`; 형식: 최종 설치본, 1초, 16kHz, 모노, PCM16; SHA-256: `26c2c27b0b99e7cca61320e9813e1e0609238fa05a6d9d50aef89e847b1d324f`
 
 WAV 헤더와 프레임 수는 Python 표준 `wave`로 독립적으로 읽어 검증했다. C++ 백엔드는 양수 프레임 수, 요청 형식 일치와 모든 float PCM 샘플의 유한성을 확인한다. AudioLDM2 빗소리 WAV의 RMS는 약 0.015694, 종소리 WAV의 RMS는 약 0.137071이었다. 모노 생성 모델의 2채널 출력은 양쪽 채널을 복제하는 형식 변환이며 공간 스테레오 생성 증거가 아니다.
 
