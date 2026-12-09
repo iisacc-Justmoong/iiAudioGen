@@ -135,6 +135,9 @@ The original code and documentation in this repository are licensed under the
 [Apache License 2.0](LICENSE). Third-party code, libraries, fonts, tools, and model
 weights retain their respective licenses.
 
+The copyright notice and attribution are in [NOTICE](NOTICE).
+The Korean license guide is [docs/License.md](docs/License.md).
+
 <!-- workspace-docs:readme:start -->
 ## Documentation entry points
 
@@ -143,3 +146,10 @@ weights retain their respective licenses.
 - Human documentation: [documentation index](docs/README.md).
 - Structured agent documentation: [agent index](docs/agent-index.json).
 <!-- workspace-docs:readme:end -->
+
+---
+수정: Codex (GPT-6) · 2026-12-09 22:18 KST · 라이선스 범위 및 테스트 입력 동기화
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-09T22:18:41+09:00 | 라이선스 범위 및 테스트 입력 동기화

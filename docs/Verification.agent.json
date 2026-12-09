@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/Verification.md",
-    "sha256": "cf5762afc8f8d9eecb46c9c6666f405fae2d320bdb2bc8325b010ca07cf58a3d",
-    "bytes": 6255,
-    "line_count": 46,
+    "sha256": "26f92c7f4cc9d904ae4a9c3ebac87f3e9e1b791cb81f3ade5cf994dcc5a30662",
+    "bytes": 6714,
+    "line_count": 56,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -359,6 +359,85 @@
       "start_line": 46,
       "end_line": 46,
       "raw": "테스트용 프로토콜 동료와 모델 경로는 `resources/test-fixtures/`에 있으며 임시 데이터는 테스트 종료 시 정리한다. 독립 실행 환경은 `resources/runtime/python/`에 보관한다.\n"
+    },
+    {
+      "id": "b000042",
+      "kind": "blank",
+      "start_line": 47,
+      "end_line": 47,
+      "raw": "\n"
+    },
+    {
+      "id": "b000043",
+      "kind": "blank",
+      "start_line": 48,
+      "end_line": 48,
+      "raw": "\n"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 49,
+      "end_line": 49,
+      "raw": "기본 자동 검증에 필요한 프로토콜·경로 입력은 `resources/test-fixtures/`와 `resources/model-contract/`에 포함한다. 이는 합성 입력이며 모델 가중치나 실제 추론을 포함하지 않는다.\n",
+      "id": "b000044"
+    },
+    {
+      "id": "b000045",
+      "kind": "blank",
+      "start_line": 50,
+      "end_line": 50,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 51,
+      "end_line": 51,
+      "raw": "---\n",
+      "id": "b000046"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 52,
+      "end_line": 52,
+      "raw": "수정: Codex (GPT-6) · 2026-12-09 22:18 KST · 라이선스 범위 및 테스트 입력 동기화\n",
+      "id": "b000047"
+    },
+    {
+      "id": "b000048",
+      "kind": "blank",
+      "start_line": 53,
+      "end_line": 53,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 54,
+      "end_line": 54,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000049"
+    },
+    {
+      "id": "b000050",
+      "kind": "blank",
+      "start_line": 55,
+      "end_line": 55,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 56,
+      "end_line": 56,
+      "raw": "- 변경: Codex | 2026-12-09T22:18:41+09:00 | 라이선스 범위 및 테스트 입력 동기화\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-09T22:18:41+09:00 | 라이선스 범위 및 테스트 입력 동기화",
+          "checked": null
+        }
+      ],
+      "id": "b000051"
     }
   ],
   "outline": [
@@ -409,6 +488,14 @@
       "title": "사용 조건과 검증 한계",
       "anchor": "사용-조건과-검증-한계",
       "start_line": 40
+    },
+    {
+      "block_id": "b000049",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 54
     }
   ],
   "indexes": {
@@ -447,6 +534,13 @@
         "text": "검증 모델의 모델 카드에는 CC-BY-NC-SA-4.0이 선언되어 있다. 이는 개발용 참고 모델이며 상용 작업에 사용할 모델은 해당 공급자의 조건에 맞게 선택해야 한다. [AudioLDM2 모델 카드](https://huggingface.co/cvssp/audioldm2), [AudioLDM 모델 카드](https://huggingface.co/cvssp/audioldm-s-full-v2)가 근거이다.",
         "basis": "lexical_match",
         "context": "paragraph"
+      },
+      {
+        "block_id": "b000044",
+        "line": 49,
+        "text": "기본 자동 검증에 필요한 프로토콜·경로 입력은 `resources/test-fixtures/`와 `resources/model-contract/`에 포함한다. 이는 합성 입력이며 모델 가중치나 실제 추론을 포함하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
       }
     ],
     "commands": [],
@@ -469,7 +563,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true
