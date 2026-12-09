@@ -9,4 +9,21 @@ __pycache__/
 .iisacc-temporary.lock
 
 .*.iisacc-preview
-resources/
+/resources/*
+!/resources/test-fixtures/
+!/resources/model-contract/
+/resources/test-fixtures/*
+!/resources/test-fixtures/python fixture
+!/resources/test-fixtures/ok/
+!/resources/test-fixtures/error/
+!/resources/test-fixtures/badpcm/
+!/resources/test-fixtures/badlength/
+!/resources/test-fixtures/crash/
+!/resources/test-fixtures/timeout/
+/resources/test-fixtures/*/*
+!/resources/test-fixtures/*/.gitkeep
+/resources/model-contract/*
+!/resources/model-contract/audio-model-fixture
+!/resources/model-contract/model.onnx/
+/resources/model-contract/model.onnx/*
+!/resources/model-contract/model.onnx/README.txt

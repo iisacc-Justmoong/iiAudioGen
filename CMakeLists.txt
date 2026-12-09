@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 project(iiAudioGen VERSION 0.3.1 LANGUAGES CXX)
 set(iiAudioGen_SPDX_LICENSE "Apache-2.0")
+include(./cmake/ModuleImports.cmake)
 
 
 
