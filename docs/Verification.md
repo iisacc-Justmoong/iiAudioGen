@@ -44,3 +44,4 @@ WAV 헤더와 프레임 수는 Python 표준 `wave`로 독립적으로 읽어 �
 검증한 범위는 실제 프롬프트 조건화, 가중치 로딩, 파형 생성, 형식 변환, 설치된 C++ SDK 경로와 결과 파일이다. 주관적인 음질, 프롬프트 의미 일치도, 다른 체크포인트, Windows·Linux 실행, MPS·CUDA와 Neural Engine 실행은 검증하지 않았다.
 
 테스트용 프로토콜 동료와 모델 경로는 `resources/test-fixtures/`에 있으며 임시 데이터는 테스트 종료 시 정리한다. 독립 실행 환경은 `resources/runtime/python/`에 보관한다.
+프로토콜 동료와 `resources/model-contract/`의 합성 경로는 새 체크아웃에도 포함한다. `model.onnx`는 디렉터리 이름을 검증하는 빈 테스트 데이터이며 ONNX 모델 파일이나 가중치가 아니다.

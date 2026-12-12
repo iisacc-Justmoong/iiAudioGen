@@ -9,4 +9,6 @@ __pycache__/
 .iisacc-temporary.lock
 
 .*.iisacc-preview
-resources/
+/resources/*
+!/resources/test-fixtures/
+!/resources/model-contract/

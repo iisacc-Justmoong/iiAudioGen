@@ -10,3 +10,7 @@ foreach(mode ok error badpcm badlength crash timeout)
         message(FATAL_ERROR "Missing fixture directory: ${mode}")
     endif()
 endforeach()
+if(NOT EXISTS "${SOURCE_ROOT}/resources/model-contract/audio-model-fixture" OR
+   NOT IS_DIRECTORY "${SOURCE_ROOT}/resources/model-contract/model.onnx")
+    message(FATAL_ERROR "Missing synthetic model-path fixtures")
+endif()
