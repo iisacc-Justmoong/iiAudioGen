@@ -21,6 +21,7 @@ class RecordingBackend final : public iiAudioGen::Backend {
 public:
     int calls{0};
     int modelCalls{0};
+    bool throwOnLoad = false, throwOnGenerate = false;
     std::filesystem::path receivedModel;
     std::filesystem::path modelDuringGeneration;
     iiAudioGen::ModelLoadOutcome modelOutcome;
@@ -30,12 +31,14 @@ public:
 
     iiAudioGen::ModelLoadOutcome loadModel(const std::filesystem::path& modelPath) override {
         ++modelCalls;
+        if (throwOnLoad) throw std::runtime_error("fixture could not open input");
         receivedModel = modelPath;
         return modelOutcome;
     }
 
     iiAudioGen::GenerationOutcome generate(const iiAudioGen::GenerationRequest& request) override {
         ++calls;
+        if (throwOnGenerate) throw 73;
         received = request;
         modelDuringGeneration = receivedModel;
         return outcome;
@@ -119,6 +122,25 @@ void errorTest() {
     check(!result && result.error().code == iiAudioGen::ErrorCode::GenerationFailed &&
               result.error().message == "Test backend failure" && backend->calls == 1,
           "Backend failures must reach the caller unchanged");
+
+    // The injected backend can fail before returning an expected value.
+    // Retry on exactly the same generator without loading a real model.
+    iiAudioGen::Generator generator{backend};
+    backend->throwOnLoad = backend->throwOnGenerate = true;
+    try {
+        const auto load = generator.loadModel("fixture");
+        check(!load && load.error().code == iiAudioGen::ErrorCode::ModelLoadFailed,
+              "A throwing loader must return a failed load");
+    } catch (...) { check(false, "Loader exception escaped"); }
+    try {
+        const auto job = generator.generate({"fixture"});
+        check(!job && job.error().code == iiAudioGen::ErrorCode::GenerationFailed,
+              "A throwing operation must return a failed request");
+    } catch (...) { check(false, "Generation exception escaped"); }
+    backend->throwOnLoad = backend->throwOnGenerate = false;
+    backend->outcome = iiAudioGen::GenerationResult{{0.0F}, 8000, 1};
+    check(generator.loadModel("fixture").has_value() && generator.generate({"fixture"}).has_value(),
+          "A failed operation must not disable the next request");
 }
 
 void modelTest() {

@@ -16,7 +16,9 @@ Generator::Generator() : Generator(createDiffusersBackend()) {}
 Generator::Generator(std::shared_ptr<Backend> backend)
     : backend_(std::move(backend)) {}
 
-ModelLoadOutcome Generator::loadModel(const std::filesystem::path& modelPath) {
+// Path conversion and an injected backend can both throw before returning
+// their normal error. Keep the generator available for an independent load.
+ModelLoadOutcome Generator::loadModel(const std::filesystem::path& modelPath) try {
     if (modelPath.empty() ||
         modelPath.native().find(std::filesystem::path::value_type{}) != std::filesystem::path::string_type::npos) {
         return std::unexpected(Error{ErrorCode::InvalidModel,
@@ -36,6 +38,8 @@ ModelLoadOutcome Generator::loadModel(const std::filesystem::path& modelPath) {
                                      "No audio generation backend is configured"});
     }
     return backend_->loadModel(modelPath);
+} catch (...) {
+    return std::unexpected(Error{ErrorCode::ModelLoadFailed, "The audio backend could not load the model"});
 }
 
 GenerationOutcome Generator::generate(const GenerationRequest& request) const {
@@ -54,7 +58,12 @@ GenerationOutcome Generator::generate(const GenerationRequest& request) const {
         return std::unexpected(Error{ErrorCode::BackendUnavailable,
                                      "No audio generation backend is configured"});
     }
-    return backend_->generate(request);
+    // Preserve explicit backend errors. An exception is a failure of just
+    // this request, and no partially written sample buffer is published.
+    try { return backend_->generate(request); }
+    catch (...) {
+        return std::unexpected(Error{ErrorCode::GenerationFailed, "The audio backend could not complete the request"});
+    }
 }
 
 } // namespace iiAudioGen

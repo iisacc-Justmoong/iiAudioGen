@@ -104,9 +104,17 @@ std::expected<void, std::string> ChildProcess::start(const std::filesystem::path
         close(pair[index]);
         pair[index] = descriptor;
     }
-#ifdef __APPLE__
+#if defined(SO_NOSIGPIPE)
+    // The child can exit between poll and send. Require per-socket or
+    // per-send protection before launching it, leaving host signals alone.
     int enabled = 1;
-    setsockopt(pair[0], SOL_SOCKET, SO_NOSIGPIPE, &enabled, sizeof(enabled));
+    if (setsockopt(pair[0], SOL_SOCKET, SO_NOSIGPIPE, &enabled, sizeof(enabled)) != 0) {
+        close(pair[0]); close(pair[1]);
+        return std::unexpected("Could not suppress SIGPIPE for Python IPC");
+    }
+#elif !defined(MSG_NOSIGNAL)
+    close(pair[0]); close(pair[1]);
+    return std::unexpected("This platform cannot suppress SIGPIPE for Python IPC");
 #endif
     posix_spawn_file_actions_t actions;
     if (posix_spawn_file_actions_init(&actions) != 0) {
@@ -194,7 +202,7 @@ bool ChildProcess::transfer(std::uint8_t* data, std::size_t size, bool writing, 
         if (status == 0) continue;
         if (!(descriptor.revents & descriptor.events)) return false;
         int flags = MSG_DONTWAIT;
-#ifndef __APPLE__
+#ifdef MSG_NOSIGNAL
         if (writing) flags |= MSG_NOSIGNAL;
 #endif
         const auto count = writing ? send(socket_, data, std::min<std::size_t>(size, 16384), flags)
